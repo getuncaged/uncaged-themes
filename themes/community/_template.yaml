@@ -1,0 +1,77 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Uncaged theme template — copy this file, rename it (kebab-case, e.g.
+# `my-cool-theme.yaml`), edit the values, and open a PR. Delete the fields you
+# don't use; only `background`, `foreground`, `accent`, `details`, and
+# `terminal_colors` are required.
+#
+# Every color is an `#rrggbb` hex string. A `background`, `accent`, or `cursor`
+# may instead be a gradient — see the commented examples below.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Display name shown in the theme picker. If omitted, the file name is used.
+name: Example
+
+# The main background. Either a solid color…
+background: '#0e0d0c'
+# …or a vertical gradient (top → bottom):
+# background:
+#   top: '#15110c'
+#   bottom: '#0c0a08'
+# …or a horizontal gradient (left → right):
+# background:
+#   left: '#15110c'
+#   right: '#0c0a08'
+
+# The main text color (solid hex only).
+foreground: '#ece6dc'
+
+# The accent color used for highlights, the prompt, selections, etc. Solid or
+# gradient (same shape as `background`).
+accent: '#ff7a18'
+
+# Optional caret/cursor color. Solid or gradient. Omit to derive from the accent.
+cursor: '#ffce4e'
+
+# Optional background image. The path is relative to the theme file (or absolute /
+# ~-expanded). `opacity` is 0–100. Uncomment to use; drop the image next to this
+# file in your PR.
+# background_image:
+#   path: ./my-background.png
+#   opacity: 40
+
+# Text/UI contrast preset. `darker` suits dark themes, `lighter` suits light
+# themes. For fine control, replace with a custom block (all values are 0–100
+# opacities):
+# details:
+#   main_text_opacity: 100
+#   sub_text_opacity: 74
+#   hint_text_opacity: 50
+#   disabled_text_opacity: 30
+#   foreground_button_opacity: 10
+#   accent_button_opacity: 100
+#   button_hover_opacity: 8
+#   button_click_opacity: 12
+#   keybinding_row_overlay_opacity: 6
+#   welcome_tips_completion_overlay_opacity: 8
+details: darker
+
+# The 16 ANSI terminal colors (8 normal + 8 bright). All required.
+terminal_colors:
+  normal:
+    black: '#4a443b'
+    red: '#ff6b5e'
+    green: '#8fd46e'
+    yellow: '#ffc24a'
+    blue: '#74b4e0'
+    magenta: '#f090c0'
+    cyan: '#5fc9be'
+    white: '#e9e1d4'
+  bright:
+    black: '#6e655a'
+    red: '#ff8a76'
+    green: '#b2e38c'
+    yellow: '#ffd46e'
+    blue: '#9bcbee'
+    magenta: '#f7abd6'
+    cyan: '#86ded0'
+    white: '#fbf6ec'

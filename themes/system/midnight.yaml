@@ -1,0 +1,30 @@
+name: Midnight
+# The cold companion to Uncaged: a disciplined blue-black night where the only
+# warmth is the same ember. Cool bases, porcelain text, gold→ember reserved for
+# action and the mark.
+background:
+  top: '#12151d'
+  bottom: '#0b0d12'
+foreground: '#e8ebf2'
+accent: '#ff7a18'
+cursor: '#ffb23a'
+details: darker
+terminal_colors:
+  normal:
+    black: '#363e4f'
+    red: '#f06a78'
+    green: '#7bd88f'
+    yellow: '#ffb23a'
+    blue: '#6aa8ff'
+    magenta: '#c8a9f0'
+    cyan: '#5fc7d6'
+    white: '#c7ccd6'
+  bright:
+    black: '#5d6577'
+    red: '#ff8089'
+    green: '#a5e4b4'
+    yellow: '#ffc96b'
+    blue: '#8fc1ff'
+    magenta: '#dcc2ff'
+    cyan: '#86dce8'
+    white: '#e8ebf2'

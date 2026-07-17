@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/getuncaged/uncaged-themes/schema/theme.schema.json",
+  "title": "Uncaged Theme",
+  "description": "A color theme for the Uncaged terminal. Stored as a YAML file; this schema documents the equivalent structure.",
+  "type": "object",
+  "required": ["background", "foreground", "accent", "details", "terminal_colors"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Display name shown in the theme picker. If omitted, the file name is used."
+    },
+    "background": {
+      "$ref": "#/definitions/fill",
+      "description": "The main background: a solid color or a gradient."
+    },
+    "foreground": {
+      "$ref": "#/definitions/hexColor",
+      "description": "The main text color (solid only)."
+    },
+    "accent": {
+      "$ref": "#/definitions/fill",
+      "description": "The accent color for highlights, the prompt, selections, etc."
+    },
+    "cursor": {
+      "$ref": "#/definitions/fill",
+      "description": "Optional caret/cursor color. Omit to derive from the accent."
+    },
+    "background_image": {
+      "type": "object",
+      "description": "Optional background image.",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Path to the image, relative to the theme file (or absolute / ~-expanded)."
+        },
+        "opacity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 100,
+          "description": "Image opacity, 0–100."
+        }
+      }
+    },
+    "details": {
+      "description": "Text/UI contrast preset, or a custom opacity block.",
+      "oneOf": [
+        { "enum": ["darker", "lighter"] },
+        { "$ref": "#/definitions/customDetails" }
+      ]
+    },
+    "terminal_colors": {
+      "type": "object",
+      "required": ["normal", "bright"],
+      "additionalProperties": false,
+      "properties": {
+        "normal": { "$ref": "#/definitions/ansiColors" },
+        "bright": { "$ref": "#/definitions/ansiColors" }
+      }
+    }
+  },
+  "definitions": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "An #rrggbb hex color."
+    },
+    "verticalGradient": {
+      "type": "object",
+      "required": ["top", "bottom"],
+      "additionalProperties": false,
+      "properties": {
+        "top": { "$ref": "#/definitions/hexColor" },
+        "bottom": { "$ref": "#/definitions/hexColor" }
+      }
+    },
+    "horizontalGradient": {
+      "type": "object",
+      "required": ["left", "right"],
+      "additionalProperties": false,
+      "properties": {
+        "left": { "$ref": "#/definitions/hexColor" },
+        "right": { "$ref": "#/definitions/hexColor" }
+      }
+    },
+    "fill": {
+      "oneOf": [
+        { "$ref": "#/definitions/hexColor" },
+        { "$ref": "#/definitions/verticalGradient" },
+        { "$ref": "#/definitions/horizontalGradient" }
+      ]
+    },
+    "ansiColors": {
+      "type": "object",
+      "required": ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"],
+      "additionalProperties": false,
+      "properties": {
+        "black": { "$ref": "#/definitions/hexColor" },
+        "red": { "$ref": "#/definitions/hexColor" },
+        "green": { "$ref": "#/definitions/hexColor" },
+        "yellow": { "$ref": "#/definitions/hexColor" },
+        "blue": { "$ref": "#/definitions/hexColor" },
+        "magenta": { "$ref": "#/definitions/hexColor" },
+        "cyan": { "$ref": "#/definitions/hexColor" },
+        "white": { "$ref": "#/definitions/hexColor" }
+      }
+    },
+    "customDetails": {
+      "type": "object",
+      "description": "Fine-grained UI opacities, all 0–100.",
+      "additionalProperties": false,
+      "properties": {
+        "main_text_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "sub_text_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "hint_text_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "disabled_text_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "foreground_button_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "accent_button_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "button_hover_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "button_click_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "keybinding_row_overlay_opacity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "welcome_tips_completion_overlay_opacity": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}
