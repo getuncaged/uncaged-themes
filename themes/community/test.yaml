@@ -1,0 +1,28 @@
+---
+background:
+  top: "#15110c"
+  bottom: "#0c0a08"
+accent: "#22ff18"
+foreground: "#d5d5d2"
+cursor: "#2efe10"
+details: darker
+terminal_colors:
+  normal:
+    black: "#4a443b"
+    red: "#ff6b5e"
+    green: "#8fd46e"
+    yellow: "#ffc24a"
+    blue: "#74b4e0"
+    magenta: "#f090c0"
+    cyan: "#5fc9be"
+    white: "#e9e1d4"
+  bright:
+    black: "#6e655a"
+    red: "#ff8a76"
+    green: "#b2e38c"
+    yellow: "#ffd46e"
+    blue: "#9bcbee"
+    magenta: "#f7abd6"
+    cyan: "#86ded0"
+    white: "#fbf6ec"
+name: Test
