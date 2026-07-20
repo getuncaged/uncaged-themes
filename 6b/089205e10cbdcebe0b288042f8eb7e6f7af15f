@@ -1,0 +1,28 @@
+README.md
+  s_6e5dc450e2113a::t_4c453bad6f8b03 50-51
+.github/workflows/index.yml
+  s_6e5dc450e2113a::t_4c453bad6f8b03 1-21
+CONTRIBUTING.md
+  s_6e5dc450e2113a::t_4c453bad6f8b03 9
+  s_6e5dc450e2113a::t_8ade49ca85c474 40-52
+scripts/build_index.py
+  s_6e5dc450e2113a::t_b477f4add2166a 1-107
+index.json
+  s_6e5dc450e2113a::t_a986c2e60595e6 1-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.14",
+  "base_commit_sha": "6b089205e10cbdcebe0b288042f8eb7e6f7af15f",
+  "prompts": {},
+  "sessions": {
+    "s_6e5dc450e2113a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "88173777-993a-4bc3-b1df-b6f62d73fe24",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Anton Arnaudov <anton.arnaudov.me@gmail.com>"
+    }
+  }
+}
