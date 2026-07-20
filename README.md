@@ -47,8 +47,8 @@ If a theme uses a `background_image`, drop the image file next to the `.yaml`.
 
 ## Make a theme
 
-The fastest way is the **in-app theme editor** (**Settings → Appearance →
-Themes → New theme**): tweak colors, gradients, a background image, and
+The fastest way is the **in-app theme editor** (**Settings → Create your own
+custom theme**): tweak colors, gradients, a background image, and
 transparency with a live preview, then hit **Share** to open a pre-filled pull
 request against this repo.
 
