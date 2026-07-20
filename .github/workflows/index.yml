@@ -1,0 +1,21 @@
+name: index
+
+# The app fetches index.json to populate its theme gallery, so a pull request that adds a theme
+# without regenerating it would ship a gallery that cannot see the new theme. Fail the build
+# instead of letting that through.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - name: index.json matches the themes beside it
+        run: python3 scripts/build_index.py --check

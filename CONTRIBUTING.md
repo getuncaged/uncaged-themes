@@ -6,7 +6,7 @@ request.
 
 ## The easy way — from Uncaged
 
-1. In Uncaged, open **Settings → Appearance → Themes → New theme**.
+1. In Uncaged, open **Settings → Create your own custom theme**.
 2. Design your theme (colors, gradients, background image, transparency) with the
    live preview.
 3. Click **Share theme**. Uncaged writes the `.yaml` and opens a pre-filled pull
@@ -36,6 +36,19 @@ That's it — the steps below are only needed if you're writing YAML by hand.
    Keep images reasonably sized (< 2 MB) and make sure you have the right to
    share them.
 5. **Open a pull request** into `main`.
+
+## index.json is generated
+
+`index.json` is what the app fetches to populate its in-app theme gallery. It is built from the
+theme files by `scripts/build_index.py` — don't edit it by hand. If you add or change a theme,
+regenerate it and commit the result:
+
+```sh
+python3 scripts/build_index.py
+```
+
+CI checks that the committed index matches the themes beside it, so a pull request that forgets
+this step will fail rather than ship a gallery that can't see the new theme.
 
 ## Guidelines
 
